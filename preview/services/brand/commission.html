@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Commission</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#160812;color:#EDE6DA;font:20px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%}
+.o{position:fixed;transform:translate(-50%,-50%);text-align:center;transition:opacity .35s;opacity:0;pointer-events:none}.o.on{opacity:1;pointer-events:auto}
+h2{font-weight:800;letter-spacing:-.035em;line-height:.95;margin:0;font-size:1em}.box{font-size:calc(var(--w)*.072);line-height:1.28;font-weight:500}p{margin:0 0 .6em}
+button{font:700 1em "Helvetica Neue",Helvetica,Arial,sans-serif;background:none;border:2px solid currentColor;color:inherit;padding:.62em 1em;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}.n{font-weight:800;letter-spacing:-.045em;line-height:.9}.in{color:#160812}a{color:inherit}
+#m{position:fixed;left:20px;right:20px;bottom:3vh;text-align:center;font-size:15px;line-height:1.35;display:none}@media(max-aspect-ratio:1/1){.box{display:none}#m{display:block;opacity:0;transition:opacity .3s}#m.on{opacity:1}}
+.w{display:inline-block;margin-top:.8em}html.bare .o,html.bare #m{display:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Syne:wght@400;700&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap"><style>:root{--ground:#1F1F35;--navy:#272C4B;--plum:#332739;--green:#263535;--text:#DAD1CD;--ink:#F1ECE2;--cream:#FFF6E9;--soft:#9B97B1;--poppy:#D17C66;--poppy-deep:#A8564D;--gold:#E8B94A;--kick:#C8B27B;--head:"Bricolage Grotesque",Inter,sans-serif;--disp:Syne,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace}
+html,body{font-family:Inter,sans-serif}#tt h2{font-family:var(--disp);font-weight:700;letter-spacing:-.045em;color:var(--ink)}#tt h2 em{font:italic 400 1.1em/.9 "Instrument Serif",serif;letter-spacing:-.01em;color:var(--gold)}.n{font-family:var(--head);font-weight:700}button{font-family:Inter;font-weight:600;border:0!important;border-radius:999px;background:var(--poppy);color:var(--ground)}button:hover{background:var(--poppy-deep);color:var(--text)}.box{font-family:Inter;font-weight:400}</style><script>if(location.search.includes("bare"))document.documentElement.classList.add("bare")</script><canvas></canvas>
+<div class="o" id="tt"><h2>The<br>Commission</h2></div>
+<div class="o" id="bt"><button aria-expanded="false">See the price</button><br><a class="w" href="mailto:tristan@seaofgrass.studio">Write to Tristan</a></div>
+<div class="o box" id="lb"><p>Once a year we take one brand and make all of it: the name on the door, the packaging, the website, a film, and one thing nobody has seen before.</p></div>
+<div class="o box" id="rb"><p>It&rsquo;s for one client, and it takes most of a year.</p><p>The 2027 Commission is open.</p></div>
+<div class="o in" id="pr" aria-live="polite"><div class="n">$75,000</div><p style="margin:.5em 0">Fixed in writing before we start.</p><p><a href="mailto:tristan@seaofgrass.studio">Write to Tristan</a> and say what you&rsquo;re picturing.</p></div>
+<div id="m"><p>Once a year we take one brand and make all of it: the name on the door, the packaging, the website, a film, and one thing nobody has seen before. It&rsquo;s for one client, and it takes most of a year. The 2027 Commission is open.</p></div>
+<script type="module">
+import * as T from './three.module.min.js';
+const cv=document.querySelector('canvas'),R=new T.WebGLRenderer({canvas:cv,antialias:true});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const sc=new T.Scene();sc.background=new T.Color(0x100610);const cam=new T.PerspectiveCamera(30,1,10,9000),W=2400,H=1273,mid=H/2;
+const $=i=>document.getElementById(i),L=new T.TextureLoader(),tex=f=>{const t=L.load(f,kick);t.anisotropy=16;return t};
+// a warm lamp behind the arch, and a window up and to the left in front
+const key=new T.DirectionalLight(0xf3e9ff,2.0);key.position.set(-330,480,1500);key.castShadow=true;key.shadow.mapSize.set(4096,4096);Object.assign(key.shadow.camera,{left:-1500,right:1500,top:900,bottom:-900,near:100,far:4000});key.shadow.bias=-.0006;key.shadow.radius=5;sc.add(key);sc.add(new T.AmbientLight(0xffffff,1.75));
+const lamp=new T.PointLight(0xffd9a0,0,2600,1.1);lamp.position.set(0,-40,-90);lamp.castShadow=true;lamp.shadow.mapSize.set(1024,1024);lamp.shadow.bias=-.003;sc.add(lamp);
+// each sheet is a paper board with Tristan's shapes cut from it, front to back
+const Z={A:250,B:180,C:110,D:45},C={A:0x1d0a26,B:0x1b0a22,C:0x170914,D:0x160812};const geo=new T.PlaneGeometry(W,H);
+for(const k of'ABCD'){const a=tex(`art/commission/layer-${k}.png`);const n=5;for(let j=0;j<n;j++){const m=new T.Mesh(geo,new T.MeshLambertMaterial({color:j===n-1?C[k]:0x8d52a6,map:a,alphaTest:.42,side:T.DoubleSide}));m.position.z=Z[k]-(n-1-j)*1.7;m.castShadow=j===n-1;m.receiveShadow=true;m.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:a,alphaTest:.5});m.customDistanceMaterial=new T.MeshDistanceMaterial({map:a,alphaTest:.5});sc.add(m)}}
+// the back board, with the window cut out of it. Window taken from the label: x 965-1435, arch springing at y 400, foot y 992
+const X=x=>x-1200,Y=y=>mid-y,wx0=X(964),wx1=X(1436),foot=Y(992),spr=Y(400),rad=(wx1-wx0)/2;
+const arch=(P)=>{P.moveTo(wx0,foot);P.lineTo(wx1,foot);P.lineTo(wx1,spr);P.absarc(0,spr,rad,0,Math.PI,false);P.lineTo(wx0,foot);return P};
+const board=new T.Shape([[-4200,-3000],[4200,-3000],[4200,3000],[-4200,3000]].map(p=>new T.Vector2(...p)));board.holes.push(arch(new T.Path));
+const bm=new T.Mesh(new T.ShapeGeometry(board,60),new T.MeshLambertMaterial({color:0x4A1A5E,side:T.DoubleSide}));bm.receiveShadow=bm.castShadow=true;sc.add(bm);
+// the room behind, and the door that covers it
+const room=new T.Mesh(new T.PlaneGeometry(900,1300),new T.MeshBasicMaterial({color:0xE9DCC4}));room.position.set(0,-20,-160);sc.add(room);
+const D=new T.Group();D.position.set(wx0,0,2);sc.add(D);const ds=arch(new T.Shape);const door=new T.Mesh(new T.ExtrudeGeometry(ds,{depth:7,bevelEnabled:false,curveSegments:60}),new T.MeshLambertMaterial({color:0x4A1A5E}));door.position.x=-wx0;door.castShadow=door.receiveShadow=true;D.add(door);
+const face=new T.Mesh(geo,new T.MeshLambertMaterial({color:0x160812,map:tex('art/commission/layer-E.png'),alphaTest:.5}));face.position.set(-wx0,0,8.5);D.add(face);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),e=t=>t*t*(3-2*t),q=new URLSearchParams(location.search);let P=+(q.get('p')||0),cur=null,run=0,open=0,want=0,mx=0,my=0,tx=0,ty=0;if(q.has('open'))open=want=1;
+addEventListener('message',v=>{if(v.data&&typeof v.data.p==='number'){P=v.data.p;kick()}});addEventListener('message',v=>{if(v.data&&'open' in v.data){want=v.data.open;kick()}});const bare=document.documentElement.classList.contains('bare');if(bare)P=1;addEventListener('pointermove',v=>{if(v.pointerType==='mouse'){tx=v.clientX/innerWidth-.5;ty=v.clientY/innerHeight-.5;kick()}});
+const btn=document.querySelector('button');btn.onclick=()=>{want=1;btn.setAttribute('aria-expanded',true);kick()};
+function size(){if(!innerWidth||!innerHeight)return;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;kick()}addEventListener('resize',size);
+function kick(){if(!run){run=1;requestAnimationFrame(draw)}}
+const v=new T.Vector3;function at(el,x,y,z,w,fs){v.set(x,y,z).project(cam);const px=(v.x*.5+.5)*innerWidth,py=(.5-v.y*.5)*innerHeight;v.set(x+w/2,y,z).project(cam);const hw=((v.x*.5+.5)*innerWidth-px);el.style.left=px+'px';el.style.top=py+'px';el.style.width=hw*2+'px';el.style.setProperty('--w',hw*2+'px');if(fs)el.style.fontSize=hw*2*fs+'px'}
+function draw(){cur=cur===null||matchMedia("(prefers-reduced-motion: reduce)").matches?P:cur+(P-cur)*.12;mx+=(tx-mx)*.06;my+=(ty-my)*.06;open+=(want-open)*(q.has('open')?1:.055);if(Math.abs(want-open)<.0006||matchMedia('(prefers-reduced-motion: reduce)').matches)open=want;
+ const port=innerWidth<innerHeight,hv=2*Math.tan(15*Math.PI/180),far=port?1500/(hv*cam.aspect):Math.max(W*1.0/(hv*cam.aspect),H*1.16/hv),near=port?(rad*2*1.85)/(hv*cam.aspect):H*1.07/hv,g=e(cl(cur/.8));
+ if(bare){cam.position.set(mx*120,-70-my*70,250+Math.max(1060/(hv*cam.aspect),1320/hv));cam.lookAt(0,-50,40);cam.updateProjectionMatrix();cam.updateMatrixWorld();D.rotation.y=-open*1.95;lamp.intensity=open*9000;room.material.color.setRGB(.16+.66*open,.1+.6*open,.12+.46*open);R.render(sc,cam);if(open!==want||Math.abs(tx-mx)+Math.abs(ty-my)>.003)requestAnimationFrame(draw);else run=0;return}
+ cam.position.set(mx*190+(1-g)*-260,-my*110+(1-g)*120+(port?-250:0)*g,250+T.MathUtils.lerp(far*1.12,near,g));cam.lookAt(0,port?-250*g:0,60);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ D.rotation.y=-open*1.95;lamp.intensity=open*9000;room.material.color.setRGB(.16+.66*open,.1+.6*open,.12+.46*open);
+ at($('tt'),0,-70,10,420,.128);at($('bt'),0,-262,10,420,.056);at($('lb'),X(429),Y(870),250,400);at($('rb'),X(1971),Y(870),250,400);at($('pr'),0,20,-100,420,.056);$('pr').querySelector('.n').style.fontSize='3.7em';
+ const s=cur>.5;$('tt').classList.toggle('on',cur>.3&&!want);$('bt').classList.toggle('on',s&&!want);for(const i of['lb','rb'])$(i).classList.toggle('on',cur>.42);$('m').classList.toggle('on',s);$('pr').classList.toggle('on',open>.55);
+ R.render(sc,cam);if(Math.abs(P-cur)>.0002||open!==want||Math.abs(tx-mx)+Math.abs(ty-my)>.003)requestAnimationFrame(draw);else run=0}
+size();setTimeout(kick,500);setTimeout(kick,1600);
+</script></html>
