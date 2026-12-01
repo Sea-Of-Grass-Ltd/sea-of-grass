@@ -11,7 +11,7 @@ const KIT_BURROW=[
 ['A round version',`<div class="bb bbround"><div class="bbl bbc" style="display:grid;place-items:center;aspect-ratio:1">${bbi('b-ink','height:50cqw;margin-left:3cqw')}</div></div>`],
 ['In one color',`<div class="bb bb2"><div style="background:#fff;color:#000">${bbNm('black')}</div><div style="background:#000;color:#fff">${bbNm('white')}</div></div>`],
 ['Your colors',`<div class="bb bbcol"><i style="background:#DBCBFD;color:#220A33"><b>Lilac</b>#DBCBFD</i><i style="background:#220A33;color:#DBCBFD"><b>Ink</b>#220A33</i><i style="background:#9E39E5;color:#fff"><b>Violet</b>#9E39E5</i></div>`],
-['Two fonts',`<div class="bb bbl bbf"><b>Made nearby. Wrapped here.</b><em>Newsreader, for headlines</em><div>Thrown by Rosa at her Loveland kiln, with the carrot pressed in by thumb.</div><em>Instrument Sans, for the rest</em></div>`],
+['Two fonts',`<div class="bb bbl bbf"><b>Made nearby. Wrapped here.</b><em>Young Serif, for headlines</em><div>Thrown by Rosa at her Loveland kiln, with the carrot pressed in by thumb.</div><em>Instrument Sans, for the rest</em></div>`],
 ['Wrapping paper',`<div class="bb bbwrap">${bbPat(24)}</div>`],
 ['The bag',`<div class="bb bbbag"><div><u></u>${bbi('b-ink')}</div></div>`],
 ['The window',`<div class="bb bbwin"><div>${bbNm('white')}<span>Gifts and home goods</span></div></div>`],
