@@ -713,7 +713,8 @@ html:not(.stage-still) .scroll-stage+main>#calls,html:not(.stage-still) .scroll-
 /* reduced motion, no WebGL or a failed load: the stage is a still, one screen tall */
 html.stage-still .scroll-stage{height:100svh;background:var(--navy)}
 html.stage-still .scroll-stage .stage-words{height:100%}         /* no extra hold: the words rode on over "Tired of annoying calls?" */
-@media (max-width:980px){html.stage-still #calls .phone-stage{margin-bottom:0}}   /* the still phone fills its box, so "The old way" can't tuck up under it */
+@media (max-width:980px){html.stage-still #calls .phone-stage{margin-bottom:22px}}   /* the still phone fills its box, so "The old way" can't tuck up under it */
+@media (max-width:980px) and (scripting:none){#calls .phone-stage{margin-bottom:22px}}   /* the same with scripts blocked */
 @media (prefers-reduced-motion:reduce){.scroll-stage{height:100svh}html .scroll-stage~main #calls:first-child{margin-top:0}}
 
 /* nothing may widen the page on a phone (Tristan 2026-11-21: the glows behind the price card and the closing buttons spilled
