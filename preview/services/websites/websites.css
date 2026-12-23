@@ -605,7 +605,7 @@ html:root{--shop-bg:var(--ground);--shop-panel:var(--navy);--shop-fg:var(--text)
 .info-see{grid-column:1;grid-row:2;display:grid;align-content:start;gap:8px}
 .info-see p:not(.kick){margin:0;font-size:15px}
 .info-faq{grid-column:2;grid-row:2;display:grid;align-content:start}
-.info-faq h2{margin-bottom:12px}
+#faq.info-faq h2{margin-bottom:12px}
 .info-faq .qs summary{padding:13px 0;font-size:16.5px}
 .info-faq .qs details p{padding-bottom:13px;font-size:15px}
 @media (max-width:980px){
