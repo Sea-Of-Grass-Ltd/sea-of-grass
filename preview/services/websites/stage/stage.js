@@ -634,10 +634,13 @@ class SogStage extends HTMLElement {
         const d = dockCam(el, ew, eh);
         { const k = 1 + (1 / HERO - 1) * dock; phRig.scale.multiplyScalar(k); phRig.updateMatrixWorld(true); }
         const vx = ex * dock, vy = ey * dock, vw = W + (ew - W) * dock, vh = H + (eh - H) * dock;
-        renderer.setViewport(vx, H - vy - vh, vw, vh); this._dbg.vp = [vx, vy, vw, vh];
+        this._dbg.vp = [vx, vy, vw, vh];
         cam.position.copy(sp).lerp(d.pos, dock); cam.quaternion.copy(sq).slerp(d.q, dock);
         cam.fov = 30 + (PHONE.fov - 30) * dock; cam.aspect = vw / vh;
         applyFit(vw, vh, 1 - dock, -vh * d.drop * dock);
+        // slide the view so that box sits over the spot, and keep drawing on the whole canvas: a viewport shrunk to the box
+        // cut the handset off flat at its edges while the phone was still flying in
+        cam.setViewOffset(vw, vh, -vx, (cam.view && cam.view.enabled ? cam.view.offsetY : 0) - vy, W, H);
         cam.updateProjectionMatrix();
         blobMat.opacity = span(t, 0.55, 0.62);
       } else blobMat.opacity = 0;
