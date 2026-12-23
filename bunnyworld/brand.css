@@ -452,6 +452,7 @@ html:not([data-look]) .hero[data-logo="centre"] h1,html[data-look="clean"] .hero
 .plans .prices .pc{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;padding:calc(var(--ps-u) * .908) var(--ps-u)}
 .plans .prices .pc~.pc{padding-left:var(--ps-u)}
 .plans .prices .pc-name{font:600 16px/1 var(--bf);letter-spacing:0;color:var(--ink)}
+@media (min-width:761px){.plans .prices .pc-name{padding-inline:calc(34px - var(--ps-u))}}   /* on tablets the name wraps before it runs under the plus */
 .plans .prices .pc-price{display:flex;align-items:baseline;justify-content:center;gap:calc(var(--ps-price) * .18);margin-top:calc(var(--ps-u) * .304)}
 .plans .prices .pc .pc-price b{font:800 var(--ps-price)/1 var(--hf);letter-spacing:-.03em;white-space:nowrap;text-align:inherit}
 .plans .prices .pc-price small,.plans .prices .pc-terms{font:400 16px/1 var(--bf);letter-spacing:0;color:var(--soft);opacity:1}
