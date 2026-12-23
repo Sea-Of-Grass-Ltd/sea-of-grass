@@ -498,6 +498,14 @@ class SogStage extends HTMLElement {
     const regBlob = new T.Mesh(new T.PlaneGeometry(0.34, 0.30), regBlobMat);
     regBlob.rotation.set(-Math.PI / 2, 0, 0); regBlob.position.set(0, 0.0008, 0); regRig.add(regBlob);
 
+    // the box the phone is flying into (see draw). Only the phone may reach past it: the loose grass and the motes are still
+    // clipped to it, or they turn up as stray specks high above the phone
+    const box = { on: false, at: [0, 0, 0, 0] };
+    for (const o of actor.children) if (o !== regRig && o !== phRig && (o.isMesh || o.isPoints)) {
+      o.onBeforeRender = () => { if (box.on) { renderer.setScissor(...box.at); renderer.setScissorTest(true); } };
+      o.onAfterRender = () => { if (box.on) renderer.setScissorTest(false); };
+    }
+
     const cam = new T.PerspectiveCamera(30, 1, 0.05, 30);
     const pin = this.closest('.stage-pin') || this.parentElement;
     const track = this.closest('[data-stage-track]');
@@ -639,7 +647,7 @@ class SogStage extends HTMLElement {
         const d = dockCam(el, ew, eh);
         { const k = 1 + (1 / HERO - 1) * dock; phRig.scale.multiplyScalar(k); phRig.updateMatrixWorld(true); }
         const vx = ex * dock, vy = ey * dock, vw = W + (ew - W) * dock, vh = H + (eh - H) * dock;
-        this._dbg.vp = [vx, vy, vw, vh];
+        this._dbg.vp = [vx, vy, vw, vh]; box.on = true; box.at = [vx, H - vy - vh, vw, vh];
         cam.position.copy(sp).lerp(d.pos, dock); cam.quaternion.copy(sq).slerp(d.q, dock);
         cam.fov = 30 + (PHONE.fov - 30) * dock; cam.aspect = vw / vh;
         applyFit(vw, vh, 1 - dock, -vh * d.drop * dock);
@@ -648,7 +656,7 @@ class SogStage extends HTMLElement {
         cam.setViewOffset(vw, vh, -vx, (cam.view && cam.view.enabled ? cam.view.offsetY : 0) - vy, W, H);
         cam.updateProjectionMatrix();
         blobMat.opacity = span(t, 0.55, 0.62);
-      } else blobMat.opacity = 0;
+      } else { blobMat.opacity = 0; box.on = false; }
       renderer.render(actor, cam);
     };
     const ask = () => { if (!this._raf) this._raf = requestAnimationFrame(draw); };
