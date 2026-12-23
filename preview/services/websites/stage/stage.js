@@ -63,7 +63,7 @@ class SogStage extends HTMLElement {
   }
   handOver(on) {                                                  // the real phone shows only once ours has landed on it
     const el = document.querySelector('#calls sog-phone');
-    if (el) el.style.opacity = on ? '' : '0';
+    if (el) el.style.opacity = on || this.still ? '' : '0';       // (with reduced motion nothing flies in, so it is simply there)
     this.dataset.handed = on ? '1' : '0';
   }
 
