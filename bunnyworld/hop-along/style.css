@@ -19,7 +19,7 @@ body{background:#FEF7E6}
 .nav nav{display:flex;gap:clamp(14px,2vw,30px);font:400 clamp(15px,1.25vw,19px)/1 var(--bf);text-transform:uppercase}.nav nav.r{justify-content:flex-end;align-items:center}
 .nav a{text-decoration:none;color:#0E0E0E}.nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .nav .cta{background:#2B3D73;color:#FEF7E6;border-radius:4px;padding:9px 12px;font:500 13px/1 var(--mf)}
-.badge{display:grid;place-items:center;width:52px;height:52px;border:2px solid #0E0E0E;border-radius:50%;text-decoration:none;color:#0E0E0E;font:900 13px/.9 var(--hf);font-variation-settings:"SOFT" 100,"WONK" 1;text-align:center;text-transform:uppercase}
+.badge{display:grid;place-items:center;justify-content:center;width:52px;height:52px;border:2px solid #0E0E0E;border-radius:50%;text-decoration:none;color:#0E0E0E;font:900 11px/.9 var(--hf);font-variation-settings:"SOFT" 100,"WONK" 1;text-align:center;text-transform:uppercase}
 /* hero:the photo on a stage, the wordmark edge to edge, a starburst sticker */
 .hero{position:relative;padding:clamp(18px,2.4vw,34px) 0 0;text-align:center;border-bottom:2px solid #0E0E0E;overflow:hidden}
 .hero-pic{width:min(640px,calc(100% - 32px));margin:0 auto;border:2px solid #0E0E0E;border-radius:18px 18px 0 0;border-bottom:0;overflow:hidden;background:#ACD084}
