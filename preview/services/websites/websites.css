@@ -408,7 +408,7 @@ html:root{--shop-bg:var(--ground);--shop-panel:var(--navy);--shop-fg:var(--text)
 .open-stage>.stack,.open-stage>.open-words{position:relative;z-index:1}
 @media (prefers-reduced-motion:no-preference){
   .pin{height:240vh;overflow-x:clip}
-  .pin .open-stage{position:sticky;top:96px}
+  .pin .open-stage{position:sticky;top:96px;scroll-margin-top:calc(240px - 80vh)}   /* "Tap Sold out below" lands where the receipt has fully faded in, not on a ghost of it */
   .pin .register{transform:translateY(calc((1 - min(1, var(--p,0) * 3.4)) * 46px));opacity:calc(.35 + min(1, var(--p,0) * 3.4) * .65)}
 }
 /* phones too (Tristan 2026-11-22: "on mobile the words 'Sold Out' don't appear behind the phone"): lower, behind the phone under the words */
