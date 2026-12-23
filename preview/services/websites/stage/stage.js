@@ -37,6 +37,9 @@ function lowPower() {
   const c = navigator.connection;
   return !!(c && c.saveData) || (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory && navigator.deviceMemory < 2);
 }
+// phones and upright tablets get the tall layout. It is judged by the whole screen: that layout takes the header bar's 56px
+// off the stage (websites.css), and judging by what was left flipped screens near 4:5 between the two layouts for ever
+function isTall(host, pin) { return pin.clientWidth / (pin.clientHeight + (host.classList.contains('stage-tall') ? 56 : 0)) < 0.8; }
 function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
 }
@@ -532,14 +535,14 @@ class SogStage extends HTMLElement {
       return { pos: wp, q: wq, drop: isNaN(drop) ? PHONE.drop : drop };
     };
 
-    let W = 1, H = 1;
+    let W = 1, H = 1, TALL = false;
     // tall screens, register only: the register must start below the words, whatever the phone's height (Tristan 2026-11-21,
     // it rode up into the buttons on a shorter phone). fitK zooms the shot out, fitS moves it down, in screen pixels
     let fitK = 1, fitS = 0;
     const fit = () => {
       fitK = 1; fitS = 0;
       const board = host.querySelector('.stage-board');
-      if (!BARE || !board || W / H >= 0.8) return;
+      if (!BARE || !board || !TALL) return;
       // phones (Tristan 2026-11-21): the register big in the band under the words, as big as the phone
       // it becomes, centred in that band; k < 1 zooms in, k > 1 zooms out
       const s0 = shots(W / H).a, c = new T.PerspectiveCamera(30, W / H, 0.05, 30);
@@ -568,7 +571,7 @@ class SogStage extends HTMLElement {
       const dy = -fitS * s * (h / H) + (extraY || 0);
       if (dy) cam.setViewOffset(w, h, 0, dy, w, h); else cam.clearViewOffset();
     };
-    const size = () => { W = pin.clientWidth; H = pin.clientHeight; renderer.setSize(W, H, false); fitSky(W / H); shapeBoard(W / H < 0.8 ? 1.9 : 1); host.classList.toggle('stage-tall', W / H < 0.8); host.classList.toggle('stage-bare', BARE); fit(); ask(); };
+    const size = () => { W = pin.clientWidth; H = pin.clientHeight; TALL = isTall(host, pin); renderer.setSize(W, H, false); fitSky(W / H); shapeBoard(TALL ? 1.9 : 1); host.classList.toggle('stage-tall', TALL); host.classList.toggle('stage-bare', BARE); fit(); ask(); };
     const progress = () => {
       if (this.still || !track) return 0;
       const r = track.getBoundingClientRect(), range = track.offsetHeight - pin.clientHeight;
@@ -629,7 +632,7 @@ class SogStage extends HTMLElement {
         // section arrives: then the phone drops toward its live spot below and the page carries on to it
         // phones (Tristan 2026-11-21, "the gap shouldn't be this large"): the phone drops into its spot where the spot is NOW,
         // in the rising section, and rides up with the words, rather than waiting up top over an empty band
-        const lands = !(BARE && W / H < 0.8) && r.top - cr.top - rise + r.height * 0.5 < H;
+        const lands = !(BARE && TALL) && r.top - cr.top - rise + r.height * 0.5 < H;
         const ex = r.left - cr.left, ey = r.top - cr.top - (lands ? rise : 0), ew = Math.max(1, r.width), eh = Math.max(1, r.height);
         const d = dockCam(el, ew, eh);
         { const k = 1 + (1 / HERO - 1) * dock; phRig.scale.multiplyScalar(k); phRig.updateMatrixWorld(true); }
