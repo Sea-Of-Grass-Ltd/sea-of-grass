@@ -82,6 +82,7 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.95;letter-spacing:-.04em}
 .stage{position:relative;padding:0 clamp(40px,7%,96px) clamp(30px,5%,60px) 0;min-width:0}
 .laptop .lid{background:#0d0b1c;border-radius:16px 16px 4px 4px;padding:1.6% 1.6% 2.4%;border:1px solid rgba(255,246,233,.2)}
 .laptop .base{height:14px;margin:0 -5%;background:#a9a4c0;border-radius:0 0 18px 18px}
+@media (min-width:761px) and (max-width:980px){.laptop .base{margin-inline:-12px}}   /* the page margin is 20px here, so a 5% foot was cut off by the edge of the screen */
 .screen{position:relative;overflow:hidden;background:#fff}
 .laptop .screen{aspect-ratio:16/10;border-radius:4px}
 .phone{position:absolute;right:0;bottom:0;width:clamp(120px,22%,210px);padding:7px;background:#0d0b1c;border-radius:30px;border:1px solid rgba(255,246,233,.25);box-shadow:0 30px 60px rgba(0,0,0,.45)}
