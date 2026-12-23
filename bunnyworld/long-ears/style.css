@@ -162,5 +162,5 @@ h2{font-size:clamp(40px,5.4vw,80px);margin:0 0 18px}
 
 /* the wordmark on the sky (2026-11-16, Tristan: no label behind it): top of the hero, where the photo is open sky */
 .hero .over{top:clamp(22px,4vw,48px);bottom:auto;display:flex;flex-direction:column-reverse;align-items:flex-start}
-.hero .over .tag{margin:12px 0 0}
+.hero .over .tag{margin:clamp(12px,1.7vw,28px) 0 0}   /* the wordmark grows with the screen, and so does the tail of its g */
 @media (max-width:760px){.hero{justify-content:space-between;padding-top:18px}.hero .over{top:auto}}
