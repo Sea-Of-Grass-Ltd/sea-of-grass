@@ -1,7 +1,7 @@
 /* Sea of Grass shop: the ONE place prices, inclusions and checkout links live.
    EVERYTHING HERE IS A PLACEHOLDER until Tristan and Bryce confirm it. Nothing here takes money.
 
-   mode: 'demo' sends Checkout to the demo page (/preview/shop/checkout/), which takes no payment.
+   mode: 'demo' sends Checkout to /preview/shop/checkout/, which takes no payment: the order goes to `email` below as an email.
          'live' sends Checkout to the Stripe Payment Link below that matches the cart.
    links: one Stripe Payment Link per product, plus one per combination people can put in the cart
           (a Payment Link carries fixed line items, so "fix + care" needs its own link).
@@ -14,6 +14,7 @@ window.SOG_SHOP = {
   thanks: '/preview/shop/thanks/',
   demoCheckout: '/preview/shop/checkout/',
   book: 'https://cal.com/sea-of-grass',
+  email: 'hello@seaofgrass.studio', // where the checkout page's order email goes
   // Founding five (2026-11-20): the first five shops get the Site Plan at $50 a month (half the usual $100), locked for
   // 24 months, with a free photo shoot and nothing owed if they back out at the hookup. In return: a short case study and
   // permission to show their site and photos on our site. NEVER a review in return: Google bans rewarded reviews.
@@ -35,9 +36,15 @@ window.SOG_SHOP = {
     },
     'site-plan': {
       name: 'Site Plan',
-      price: 100, from: false, interval: 'month', term: 12, maxQty: 1, pay: 'plan', // Tristan's main plan, 2026-11-20
+      price: 100, from: false, interval: 'month', term: 12, maxQty: 1, pay: 'plan', replaces: 'site-plan-founding', // Tristan's main plan, 2026-11-20
       blurb: 'A starter site with Care included: $100 a month, nothing up front, and the site is yours after 12 months.',
       lines: ['A starter site in a Bunny World look, built for you', 'Care included: hosting, security and up to an hour of small changes a month', 'Nothing up front; the first month is due when you approve the first draft', '12-month minimum, then month to month, and the site is yours']
+    },
+    'site-plan-founding': {
+      name: 'Site Plan, founding price',
+      price: 50, from: false, interval: 'month', maxQty: 1, pay: 'founding', replaces: 'site-plan', // half the Site Plan, for the first five (see founding above)
+      blurb: 'The Site Plan at half price for the first five shops: $50 a month, locked for two years.',
+      lines: ['Everything in the Site Plan', '$50 a month, locked for two years', 'Owe nothing if you back out at the hookup', 'In return: a short case study, and permission to show your site and photos on ours']
     },
     starter: {
       name: 'Starter site',
@@ -102,11 +109,12 @@ window.SOG_SHOP = {
    deposit:       sites: nothing to start, 30% once the owner has seen the first draft and wants to go ahead, the rest at launch.
    draft-monthly: the monthly starter: 12 payments billed monthly, the first at the first draft.
    plan:          the Site Plan: billed monthly from the first draft, 12-month minimum, then month to month.
+   founding:      the Site Plan at the founding price: billed monthly from the first draft, price locked for two years.
    monthly:       care: billed monthly, cancel any month.
    now:           paid at checkout (the kickoff). */
 (function(S){
   var money = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
-  S.how = function(id){ var p = S.products[id]; return ({after: 'paid when it’s done', deposit: 'paid in two parts', 'draft-monthly': 'billed monthly', plan: 'billed monthly', monthly: 'billed monthly', now: 'paid today'})[p && p.pay] || 'paid once'; };
+  S.how = function(id){ var p = S.products[id]; return ({after: 'paid when it’s done', deposit: 'paid in two parts', 'draft-monthly': 'billed monthly', plan: 'billed monthly', founding: 'price locked for two years', monthly: 'billed monthly', now: 'paid today'})[p && p.pay] || 'paid once'; };
   S.payNow = function(id, q){ var p = S.products[id]; return p && p.pay === 'now' ? p.price * (q || 1) : 0; };
   S.when = function(id, q){ var p = S.products[id]; if (!p) return ''; q = q || 1;
     var t = p.price * q, from = p.from ? 'from ' : '';
@@ -115,6 +123,7 @@ window.SOG_SHOP = {
       case 'deposit': return 'Nothing to start. 30% (' + from + money(t * 0.3) + ') once you’ve seen the first draft and want to go ahead, ' + (p.from ? 'the rest' : money(t * 0.7)) + ' at launch.';
       case 'draft-monthly': return p.term + ' payments of ' + money(p.price) + ', billed monthly. The first is due at the first draft.';
       case 'plan': return money(p.price) + ' a month, billed monthly. Nothing up front: the first month is due when you approve the first draft. ' + p.term + '-month minimum, then month to month.';
+      case 'founding': return money(p.price) + ' a month, billed monthly, and the price is locked for two years. Nothing up front: the first month is due when you approve the first draft.';
       case 'monthly': return money(p.price) + ' a month, billed monthly. Cancel any month.';
       default: return 'Paid today: ' + money(t) + '.';
     }

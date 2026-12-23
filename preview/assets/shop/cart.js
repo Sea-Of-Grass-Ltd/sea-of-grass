@@ -15,7 +15,8 @@ function read(){try{var c=JSON.parse(localStorage.getItem(KEY)||'{}');var o={};f
 var cart=read();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(cart));}catch(e){}render();}
 function count(){var n=0;for(var k in cart)n+=cart[k];return n;}
-function add(id){if(!P[id])return;cart[id]=Math.min(P[id].maxQty||1,(cart[id]||0)+1);save();btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump');}
+function add(id){if(!P[id])return;if(P[id].replaces)delete cart[P[id].replaces]; // one Site Plan at a time: full price or founding
+  cart[id]=Math.min(P[id].maxQty||1,(cart[id]||0)+1);save();btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump');}
 function setQty(id,q){if(q<=0)delete cart[id];else cart[id]=Math.min(P[id].maxQty||1,q);save();}
 function totals(){var once=0,month=0,now=0;for(var k in cart){var p=P[k],t=p.price*cart[k];if(p.interval==='month')month+=t;else once+=t;now+=S.payNow(k,cart[k]);}return {today:now,once:once,month:month};}
 function linkKey(){return Object.keys(cart).sort().join('+');}
@@ -64,7 +65,7 @@ function render(){
     '<div class="shop-total"><dt>Due today</dt><dd>'+money(t.today)+'</dd></div></dl>'+
     '<ul class="shop-when">'+ids.map(function(id){return '<li><b>'+esc(P[id].name)+'.</b> '+esc(S.when(id,cart[id]))+'</li>';}).join('')+'</ul>'+
     (cart.fix?'<p class="shop-muted">If your fix turns out bigger than one thing, we tell you the price before any work.</p>':'')+
-    '<button type="button" class="shop-go">Checkout &rarr;</button><p class="shop-muted shop-demo">'+(S.mode==='live'?'Secure checkout by Stripe.':'This is a demo shop: nothing is charged and no order is sent.')+'</p>';
+    '<button type="button" class="shop-go">Checkout &rarr;</button><p class="shop-muted shop-demo">'+(S.mode==='live'?'Secure checkout by Stripe.':'Nothing is charged here. You send us the order by email and we call you back.')+'</p>';
 }
 
 dr.addEventListener('click',function(e){var li=e.target.closest('li[data-id]');
