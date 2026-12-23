@@ -35,8 +35,10 @@ if(!ids.length){main.innerHTML='<div class="sp-empty"><h1>Your cart is empty</h1
 var once=0,month=0,now=0;
 var rows=ids.map(function(id){var p=P[id],q=Math.min(p.maxQty||1,c[id]),t=p.price*q;if(p.interval)month+=t;else once+=t;now+=S.payNow(id,q);
   return '<li><div><b>'+p.name+(q>1?' &times; '+q:'')+'</b><p class="sp-muted">'+(S.how(id).charAt(0).toUpperCase()+S.how(id).slice(1))+(p.from?' &middot; from '+money(p.price)+' each':'')+'</p></div><span>'+money(t)+(p.interval?'/mo':'')+'</span></li>';}).join('');
+/* the monthly line names what is billed monthly: care, the Site Plan or the monthly starter */
+var each=ids.filter(function(id){return P[id].interval;}).map(function(id){return P[id].name.replace(/, paid monthly$/,'');}).join(' + ');
 main.innerHTML='<div class="sp-co"><section aria-labelledby="h-sum"><p class="sp-k">Checkout &middot; demo</p><h1 id="h-sum">Your order</h1><ul class="sp-items">'+rows+'</ul>'+
-  '<dl class="sp-sum">'+(once&&month?'<div><dt>Paid once</dt><dd>'+money(once)+'</dd></div>':'')+(month?'<div><dt>Care plan, monthly</dt><dd>'+money(month)+'/mo</dd></div>':'')+
+  '<dl class="sp-sum">'+(once&&month?'<div><dt>Paid once</dt><dd>'+money(once)+'</dd></div>':'')+(month?'<div><dt>'+each+', monthly</dt><dd>'+money(month)+'/mo</dd></div>':'')+
   '<div class="t"><dt>Due today</dt><dd>'+money(now)+'</dd></div></dl></section>'+
   '<section class="sp-pay sp-glass" aria-labelledby="h-pay"><h2 id="h-pay">When you pay</h2><ul class="sp-when">'+ids.map(function(id){return '<li><b>'+P[id].name+'.</b> '+S.when(id,c[id])+'</li>';}).join('')+'</ul>'+
   (now?'<p class="sp-muted">On the real shop you pay the '+money(now)+' on Stripe&rsquo;s secure page: card, Apple Pay or Google Pay.</p>':'<p class="sp-muted">Nothing is due today, so there are no card details to fill in.</p>')+
