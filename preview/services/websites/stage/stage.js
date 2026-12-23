@@ -60,6 +60,8 @@ class SogStage extends HTMLElement {
     this.removeAttribute('data-pending');
     document.documentElement.classList.add('stage-still');       // the page drops the scroll track (websites.css)
     this.handOver(true);
+    const host = this.closest('[data-stage-track]'), pin = this.closest('.stage-pin');   // the words still change layout when the phone is turned
+    if (host && pin) addEventListener('resize', () => host.classList.toggle('stage-tall', isTall(host, pin)));
   }
   handOver(on) {                                                  // the real phone shows only once ours has landed on it
     const el = document.querySelector('#calls sog-phone');
