@@ -134,7 +134,7 @@ section.menu>.h{grid-column:1/-1}
 /* form skin: departure-board mono on black, signal red only on the tick. Shared step engine lives in shop.css. */
 .q-ready{counter-reset:q}
 .q-step{counter-increment:q}
-.q-n{font-size:0!important}
+.q-n{font-size:0!important;align-content:center}   /* the hidden digit made a second row and pushed the number up */
 .q-n::before{content:counter(q,decimal-leading-zero);font-size:12px}
 .q-n{border-radius:0;background:var(--ink);color:#fff;font-family:var(--mf);width:30px;height:26px}
 .q-h{font:800 27px/1 var(--hf);text-transform:uppercase;letter-spacing:.01em}
