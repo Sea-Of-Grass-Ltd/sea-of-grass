@@ -88,16 +88,17 @@ $$('[data-slots]').forEach(box=>{
 
 /* ---- cart: add, change amounts, see the total with Colorado tax, check out ---- */
 $$('[data-cart]').forEach(cart=>{
-  const items=new Map(),list=$('ul',cart),sum=$('.sum',cart),tax=+(cart.dataset.tax||0),fee=$('[data-fee]',cart),go=$('[data-checkout]',cart),badge=$$('[data-count]');
+  const items=new Map(),list=$('ul',cart),sum=$('.sum',cart),tax=+(cart.dataset.tax||0),fee=$('[data-fee]',cart),way=$('option[data-ship]',cart),go=$('[data-checkout]',cart),badge=$$('[data-count]');
   const draw=()=>{list.innerHTML='';let sub=0,count=0;
     items.forEach((v,k)=>{sub+=v.p*v.q;count+=v.q;const li=document.createElement('li');
       li.innerHTML=`<span>${k}</span><span class="qty"><button type="button" aria-label="One fewer ${k}">−</button><span>${v.q}</span><button type="button" aria-label="One more ${k}">+</button></span><span class="price">${money(v.p*v.q)}</span>`;
       const[m,p]=$$('button',li);m.onclick=()=>{v.q--;if(!v.q)items.delete(k);draw();};p.onclick=()=>{v.q++;draw();};list.appendChild(li);});
     if(!count)list.innerHTML=`<li class="empty" style="display:block">${cart.dataset.empty||'Nothing in your bag yet.'}</li>`;
-    const extra=fee&&fee.checked?+fee.dataset.fee:0;
-    sum.innerHTML=`<span>Subtotal</span><span class="price">${money(sub)}</span>`+(extra?`<span>${fee.dataset.label}</span><span class="price">${money(extra)}</span>`:'')+(tax?`<span>Sales tax</span><span class="price">${money((sub+extra)*tax)}</span>`:'')+`<span class="t">Total</span><span class="t price">${money((sub+extra)*(1+tax))}</span>`;
-    if(go)go.disabled=!count;badge.forEach(b=>b.textContent=count);cart.dataset.total=money((sub+extra)*(1+tax));};
+    const extra=fee&&fee.checked?+fee.dataset.fee:0,ship=count&&way&&way.selected?+way.dataset.ship:0,all=(sub+extra)*(1+tax)+ship;
+    sum.innerHTML=`<span>Subtotal</span><span class="price">${money(sub)}</span>`+(extra?`<span>${fee.dataset.label}</span><span class="price">${money(extra)}</span>`:'')+(tax?`<span>Sales tax</span><span class="price">${money((sub+extra)*tax)}</span>`:'')+(ship?`<span>Shipping</span><span class="price">${money(ship)}</span>`:'')+`<span class="t">Total</span><span class="t price">${money(all)}</span>`;
+    if(go)go.disabled=!count;badge.forEach(b=>b.textContent=count);cart.dataset.total=money(all);};
   if(fee)fee.addEventListener('change',draw);
+  if(way)way.closest('select').addEventListener('change',draw);
   $$('[data-add]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.add,v=items.get(k)||{p:+b.dataset.price,q:0};v.q++;items.set(k,v);draw();toast(`Added ${k}`);}));
   cart.bwClear=()=>{items.clear();draw();};draw();});
 
