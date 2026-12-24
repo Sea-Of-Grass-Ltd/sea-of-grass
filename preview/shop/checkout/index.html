@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Checkout (demo) · Sea of Grass</title>
+<title>Checkout · Sea of Grass</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0C11">
 <link rel="icon" href="/preview/assets/favicon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
     <a class="sp-back" id="back" href="/preview/services/websites/#cart">&larr; Back to cart</a>
   </header>
   <div class="sp-demo" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg>
-    <p style="margin:0"><b>This is a demo shop.</b> Nothing is charged and no order is sent. To buy for real, <a href="https://cal.com/sea-of-grass" target="_blank" rel="noopener">book a free 20-minute call</a> or email <a href="mailto:hello@seaofgrass.studio">hello@seaofgrass.studio</a>.</p></div>
+    <p style="margin:0"><b>Nothing is charged here.</b> Send us your order by email, and Tristan or Bryce will call you back to go over it. If you&rsquo;d rather talk first, call <a href="tel:+13037751333">303.775.1333</a> or <a href="https://cal.com/sea-of-grass" target="_blank" rel="noopener">book a call</a>.</p></div>
   <main id="co"></main>
 </div>
 <script src="/preview/assets/shop/checkout-links.js"></script>
@@ -35,14 +35,16 @@ if(!ids.length){main.innerHTML='<div class="sp-empty"><h1>Your cart is empty</h1
 var once=0,month=0,now=0;
 var rows=ids.map(function(id){var p=P[id],q=Math.min(p.maxQty||1,c[id]),t=p.price*q;if(p.interval)month+=t;else once+=t;now+=S.payNow(id,q);
   return '<li><div><b>'+p.name+(q>1?' &times; '+q:'')+'</b><p class="sp-muted">'+(S.how(id).charAt(0).toUpperCase()+S.how(id).slice(1))+(p.from?' &middot; from '+money(p.price)+' each':'')+'</p></div><span>'+money(t)+(p.interval?'/mo':'')+'</span></li>';}).join('');
-/* the monthly line names what is billed monthly: care, the Site Plan or the monthly starter */
-var each=ids.filter(function(id){return P[id].interval;}).map(function(id){return P[id].name.replace(/, paid monthly$/,'');}).join(' + ');
-main.innerHTML='<div class="sp-co"><section aria-labelledby="h-sum"><p class="sp-k">Checkout &middot; demo</p><h1 id="h-sum">Your order</h1><ul class="sp-items">'+rows+'</ul>'+
-  '<dl class="sp-sum">'+(once&&month?'<div><dt>Paid once</dt><dd>'+money(once)+'</dd></div>':'')+(month?'<div><dt>'+each+', monthly</dt><dd>'+money(month)+'/mo</dd></div>':'')+
+/* the order as an email to us: what they picked, what it costs, and room for their details */
+var lines=ids.map(function(id){var p=P[id],q=Math.min(p.maxQty||1,c[id]);return '- '+p.name+(q>1?' x '+q:'')+': '+(p.from?'from ':'')+money(p.price*q)+(p.interval?' a month':'');});
+var mail='mailto:'+S.email+'?subject='+encodeURIComponent('New order: '+ids.map(function(id){return P[id].name;}).join(', '))+
+  '&amp;body='+encodeURIComponent('Hi Tristan and Bryce,\r\n\r\nI would like to order:\r\n'+lines.join('\r\n')+'\r\n\r\nMy name:\r\nMy business:\r\nBest phone number:\r\n').replace(/'/g,'%27');
+main.innerHTML='<div class="sp-co"><section aria-labelledby="h-sum"><p class="sp-k">Checkout</p><h1 id="h-sum">Your order</h1><ul class="sp-items">'+rows+'</ul>'+
+  '<dl class="sp-sum">'+(once&&month?'<div><dt>Paid once</dt><dd>'+money(once)+'</dd></div>':'')+(month?'<div><dt>Monthly</dt><dd>'+money(month)+'/mo</dd></div>':'')+
   '<div class="t"><dt>Due today</dt><dd>'+money(now)+'</dd></div></dl></section>'+
   '<section class="sp-pay sp-glass" aria-labelledby="h-pay"><h2 id="h-pay">When you pay</h2><ul class="sp-when">'+ids.map(function(id){return '<li><b>'+P[id].name+'.</b> '+S.when(id,c[id])+'</li>';}).join('')+'</ul>'+
-  (now?'<p class="sp-muted">On the real shop you pay the '+money(now)+' on Stripe&rsquo;s secure page: card, Apple Pay or Google Pay.</p>':'<p class="sp-muted">Nothing is due today, so there are no card details to fill in.</p>')+
-  '<a class="sp-btn" href="'+S.thanks+'?demo=1">Place the demo order &rarr;</a><p class="sp-muted" style="text-align:center">It&rsquo;s a demo: nothing is charged and nobody is told.</p></section></div>';
+  (now?'<p class="sp-muted">You don&rsquo;t pay the '+money(now)+' here. We&rsquo;ll sort out payment with you when we call.</p>':'<p class="sp-muted">Nothing is due today, so there are no card details to fill in.</p>')+
+  '<a class="sp-btn" href="'+mail+'">Email us this order &rarr;</a><p class="sp-muted" style="text-align:center">This opens your email with the order filled in, and it reaches us when you press send. If nothing opens, write to <b>'+S.email+'</b> or call <a href="tel:+13037751333">303.775.1333</a>.</p></section></div>';
 })();
 </script>
 </body>
