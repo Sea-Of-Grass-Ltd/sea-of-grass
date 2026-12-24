@@ -170,7 +170,7 @@ $$('[data-q] input[type=date]:not([autocomplete=bday])').forEach(inp=>{
       b.addEventListener('click',()=>{inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));
         $$('.q-day',row).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});row.appendChild(b);}};
   draw();new MutationObserver(draw).observe(inp,{attributes:true,attributeFilter:['min','max']});
-  const lab=inp.closest('label');(lab||inp).classList.add('sr');(lab||inp).after(row);inp.tabIndex=-1;
+  const hid=inp.closest('label')||inp;hid.classList.add('sr');hid.setAttribute('aria-hidden','true');inp.tabIndex=-1;hid.before(row);   // before it, so a step that opens hands the keyboard to the first day
   if(solo)step.dataset.qAuto='.q-day';});
 
 
@@ -197,7 +197,7 @@ $$('[data-steps]').forEach(root=>{
       [...se.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.className='q-opt';b.textContent=o.textContent;b.setAttribute('aria-pressed','false');
         b.addEventListener('click',()=>{se.value=o.value;se.dispatchEvent(new Event('input',{bubbles:true}));se.dispatchEvent(new Event('change',{bubbles:true}));
           $$('.q-opt',row).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));answer(i);});row.appendChild(b);});
-      const lab=se.closest('label');(lab||se).classList.add('sr');lab?lab.after(row):se.after(row);s._sel=se;}
+      const hid=se.closest('label')||se;hid.classList.add('sr');hid.setAttribute('aria-hidden','true');se.tabIndex=-1;hid.before(row);s._sel=se;}   // the buttons stand in for the menu, so the keyboard skips it and finds them first
     if(!final&&!chips&&!s.dataset.qAuto){const nx=document.createElement('button');nx.type='button';nx.className='btn q-next';nx.textContent='Next';
       nx.addEventListener('click',()=>{blankToEmpty(body);const bad=$$('input:not([type=hidden]),select,textarea',body).find(f=>!f.checkValidity());if(bad){bad.reportValidity();return;}answer(i);});
       body.appendChild(nx);}
