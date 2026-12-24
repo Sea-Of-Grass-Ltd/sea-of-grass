@@ -49,6 +49,7 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.95;letter-spacing:-.04em}
 
 /* the switching FAQ: opens in place, height animates */
 .faq{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s var(--ease),opacity .3s,margin .38s var(--ease)}
+.faq[hidden]{visibility:hidden}   /* closed: its questions must not take the keyboard or be read out */
 .faq.open{grid-template-rows:1fr;opacity:1;margin-top:clamp(24px,3vw,40px)}
 .faq-in{overflow:hidden;min-height:0}
 .faq-in>*{max-width:900px}
@@ -82,6 +83,7 @@ h2{font-size:clamp(34px,4.6vw,72px);line-height:.95;letter-spacing:-.04em}
 .stage{position:relative;padding:0 clamp(40px,7%,96px) clamp(30px,5%,60px) 0;min-width:0}
 .laptop .lid{background:#0d0b1c;border-radius:16px 16px 4px 4px;padding:1.6% 1.6% 2.4%;border:1px solid rgba(255,246,233,.2)}
 .laptop .base{height:14px;margin:0 -5%;background:#a9a4c0;border-radius:0 0 18px 18px}
+@media (min-width:761px) and (max-width:980px){.laptop .base{margin-inline:-12px}}   /* the page margin is 20px here, so a 5% foot was cut off by the edge of the screen */
 .screen{position:relative;overflow:hidden;background:#fff}
 .laptop .screen{aspect-ratio:16/10;border-radius:4px}
 .phone{position:absolute;right:0;bottom:0;width:clamp(120px,22%,210px);padding:7px;background:#0d0b1c;border-radius:30px;border:1px solid rgba(255,246,233,.25);box-shadow:0 30px 60px rgba(0,0,0,.45)}
@@ -452,6 +454,7 @@ html:not([data-look]) .hero[data-logo="centre"] h1,html[data-look="clean"] .hero
 .plans .prices .pc{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;padding:calc(var(--ps-u) * .908) var(--ps-u)}
 .plans .prices .pc~.pc{padding-left:var(--ps-u)}
 .plans .prices .pc-name{font:600 16px/1 var(--bf);letter-spacing:0;color:var(--ink)}
+@media (min-width:761px){.plans .prices .pc-name{padding-inline:calc(34px - var(--ps-u))}}   /* on tablets the name wraps before it runs under the plus */
 .plans .prices .pc-price{display:flex;align-items:baseline;justify-content:center;gap:calc(var(--ps-price) * .18);margin-top:calc(var(--ps-u) * .304)}
 .plans .prices .pc .pc-price b{font:800 var(--ps-price)/1 var(--hf);letter-spacing:-.03em;white-space:nowrap;text-align:inherit}
 .plans .prices .pc-price small,.plans .prices .pc-terms{font:400 16px/1 var(--bf);letter-spacing:0;color:var(--soft);opacity:1}

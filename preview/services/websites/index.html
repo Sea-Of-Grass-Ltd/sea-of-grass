@@ -53,9 +53,9 @@
 
 <!-- 1 Top: the night stage in real 3D (stage/stage.js): the line on the board, a one-line price hint and the soft button.
      Scrolling is one shot: the register leaps, turns into the rotary phone in the air and lands in "Tired of annoying calls?" -->
-<section class="hero scroll-stage" aria-labelledby="h1" data-stage-track>
+<section class="hero scroll-stage stage-bare stage-tall" aria-labelledby="h1" data-stage-track>
   <div class="stage-pin">
-    <sog-stage aria-hidden="true"></sog-stage><script>/* decide before the first paint whether the live stage will run (no stand-in picture any more: the words wait on navy) */(function(e){try{var c=navigator.connection,lp=(c&&c.saveData)||(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory&&navigator.deviceMemory<2),v=document.createElement("canvas"),g=v.getContext("webgl2")||v.getContext("webgl");if(g&&g.getExtension("WEBGL_lose_context"))g.getExtension("WEBGL_lose_context").loseContext();if(g&&!lp){e.setAttribute("data-pending","")}else document.documentElement.classList.add("stage-still");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("stage-still")}catch(x){}})(document.currentScript.previousElementSibling)</script>
+    <sog-stage aria-hidden="true"></sog-stage><script>/* the words get their layout before the first paint too, or they sit tiny until the 3D code arrives (the same test as isTall in stage/stage.js) */(function(p){p.parentNode.classList.toggle("stage-tall",p.clientWidth/(p.clientHeight+56)<.8)})(document.currentScript.parentNode);/* decide before the first paint whether the live stage will run (no stand-in picture any more: the words wait on navy) */(function(e){try{var c=navigator.connection,lp=(c&&c.saveData)||(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory&&navigator.deviceMemory<2),v=document.createElement("canvas"),g=v.getContext("webgl2")||v.getContext("webgl");if(g&&g.getExtension("WEBGL_lose_context"))g.getExtension("WEBGL_lose_context").loseContext();if(g&&!lp){e.setAttribute("data-pending","")}else document.documentElement.classList.add("stage-still");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("stage-still")}catch(x){}})(document.currentScript.previousElementSibling)</script>
   </div>
   <div class="stage-words"><div class="stage-frame">
     <div class="stage-board">
@@ -180,7 +180,7 @@
     <button type="button" class="u-btn close-start" data-add="site-plan">Start the plan <span class="u-pill" aria-hidden="true">&rarr;</span></button>
     <a class="btn pill quiet close-book" data-book href="https://cal.com/sea-of-grass" target="_blank" rel="noopener">Book 15 minutes</a>
   </div>
-  <span class="call-us touch">or call 303.775.1333</span>
+  <a class="call-us touch" href="tel:+13037751333">or call 303.775.1333</a>
   <details class="close-more info" id="facts">
   <summary><span class="cm-text"><span class="cm-line">Questions before you start?</span><span class="cm-sub">Cancelling, the contract, who owns the site, what we see in your register.</span></span><span class="cm-plus" aria-hidden="true">+</span></summary>
   <div class="info-grid">

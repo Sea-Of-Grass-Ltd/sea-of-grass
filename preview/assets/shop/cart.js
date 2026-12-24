@@ -43,6 +43,7 @@ btn.classList.add('shop-float');document.body.appendChild(btn);
 
 var veil=document.createElement('div');veil.className='shop-veil';veil.hidden=true;
 var dr=document.createElement('aside');dr.className='shop-drawer';dr.id='shop-drawer';dr.hidden=true;
+dr.tabIndex=-1;   // a click on a blank part of the drawer keeps the keyboard inside it
 dr.setAttribute('role','dialog');dr.setAttribute('aria-modal','true');dr.setAttribute('aria-labelledby','shop-h');
 dr.innerHTML='<div class="shop-head"><h2 id="shop-h">Your cart</h2><button type="button" class="shop-x" aria-label="Close cart">&times;</button></div>'+
   '<div class="shop-body"></div><div class="shop-foot"></div>';
@@ -70,6 +71,7 @@ function render(){
 
 dr.addEventListener('click',function(e){var li=e.target.closest('li[data-id]');
   if(e.target.closest('.shop-x'))return close();
+  if(e.target.closest('.shop-link')){opener=null;return close();}   // on the Websites page this link only scrolls the page, so the drawer has to get out of its way
   if(e.target.closest('.shop-go'))return checkout();
   if(!li)return;var id=li.dataset.id;
   if(e.target.closest('[data-rm]')){setQty(id,0);say(P[id].name+' removed');focusIn();return;}
@@ -87,9 +89,9 @@ function close(){dr.classList.remove('on');veil.classList.remove('on');document.
 function focusIn(){setTimeout(function(){dr.querySelector('.shop-x').focus();},30);}
 btn.addEventListener('click',function(){open(btn);});
 veil.addEventListener('click',close);
-dr.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();close();return;}
-  if(e.key!=='Tab')return;var f=[].slice.call(dr.querySelectorAll('button:not([disabled]),a[href]'));if(!f.length)return;
-  if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('on')){e.preventDefault();close();}});
+dr.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].slice.call(dr.querySelectorAll('button:not([disabled]),a[href]'));if(!f.length)return;
+  if(e.shiftKey&&(document.activeElement===f[0]||document.activeElement===dr)){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();}});
 function say(t){live.textContent='';setTimeout(function(){live.textContent=t;},40);}
 
 /* ---- checkout: the demo page now, a Stripe Payment Link later ---- */

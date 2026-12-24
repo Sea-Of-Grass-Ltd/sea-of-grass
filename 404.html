@@ -20,7 +20,7 @@
   // GitHub Pages paths are case-sensitive; people type them however they like.
   // If a lowercase version of this address exists, go there instead.
   (function () {
-    var KNOWN = ["/talaria/"];
+    var KNOWN = ["/talaria/", "/bunnyworld/"];
     var path = location.pathname.toLowerCase();
     if (path.charAt(path.length - 1) !== "/") path += "/";
     for (var i = 0; i < KNOWN.length; i++) {
@@ -29,8 +29,8 @@
         return;
       }
     }
-    var studies = path.match(/^\/studies\/[a-z0-9-]+\/$/);
-    if (studies && location.pathname !== studies[0]) location.replace(studies[0]);
+    var named = path.match(/^\/(?:studies|bunnyworld)\/[a-z0-9-]+\/$/);
+    if (named && location.pathname !== named[0]) location.replace(named[0]);
   })();
 </script>
 

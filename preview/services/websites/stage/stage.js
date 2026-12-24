@@ -37,6 +37,9 @@ function lowPower() {
   const c = navigator.connection;
   return !!(c && c.saveData) || (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory && navigator.deviceMemory < 2);
 }
+// phones and upright tablets get the tall layout. It is judged by the whole screen: that layout takes the header bar's 56px
+// off the stage (websites.css), and judging by what was left flipped screens near 4:5 between the two layouts for ever
+function isTall(host, pin) { return pin.clientWidth / (pin.clientHeight + (host.classList.contains('stage-tall') ? 56 : 0)) < 0.8; }
 function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
 }
@@ -57,10 +60,12 @@ class SogStage extends HTMLElement {
     this.removeAttribute('data-pending');
     document.documentElement.classList.add('stage-still');       // the page drops the scroll track (websites.css)
     this.handOver(true);
+    const host = this.closest('[data-stage-track]'), pin = this.closest('.stage-pin');   // the words still change layout when the phone is turned
+    if (host && pin) addEventListener('resize', () => host.classList.toggle('stage-tall', isTall(host, pin)));
   }
   handOver(on) {                                                  // the real phone shows only once ours has landed on it
     const el = document.querySelector('#calls sog-phone');
-    if (el) el.style.opacity = on ? '' : '0';
+    if (el) el.style.opacity = on || this.still ? '' : '0';       // (with reduced motion nothing flies in, so it is simply there)
     this.dataset.handed = on ? '1' : '0';
   }
 
@@ -493,6 +498,14 @@ class SogStage extends HTMLElement {
     const regBlob = new T.Mesh(new T.PlaneGeometry(0.34, 0.30), regBlobMat);
     regBlob.rotation.set(-Math.PI / 2, 0, 0); regBlob.position.set(0, 0.0008, 0); regRig.add(regBlob);
 
+    // the box the phone is flying into (see draw). Only the phone may reach past it: the loose grass and the motes are still
+    // clipped to it, or they turn up as stray specks high above the phone
+    const box = { on: false, at: [0, 0, 0, 0] };
+    for (const o of actor.children) if (o !== regRig && o !== phRig && (o.isMesh || o.isPoints)) {
+      o.onBeforeRender = () => { if (box.on) { renderer.setScissor(...box.at); renderer.setScissorTest(true); } };
+      o.onAfterRender = () => { if (box.on) renderer.setScissorTest(false); };
+    }
+
     const cam = new T.PerspectiveCamera(30, 1, 0.05, 30);
     const pin = this.closest('.stage-pin') || this.parentElement;
     const track = this.closest('[data-stage-track]');
@@ -532,14 +545,14 @@ class SogStage extends HTMLElement {
       return { pos: wp, q: wq, drop: isNaN(drop) ? PHONE.drop : drop };
     };
 
-    let W = 1, H = 1;
+    let W = 1, H = 1, TALL = false;
     // tall screens, register only: the register must start below the words, whatever the phone's height (Tristan 2026-11-21,
     // it rode up into the buttons on a shorter phone). fitK zooms the shot out, fitS moves it down, in screen pixels
     let fitK = 1, fitS = 0;
     const fit = () => {
       fitK = 1; fitS = 0;
       const board = host.querySelector('.stage-board');
-      if (!BARE || !board || W / H >= 0.8) return;
+      if (!BARE || !board || !TALL) return;
       // phones (Tristan 2026-11-21): the register big in the band under the words, as big as the phone
       // it becomes, centred in that band; k < 1 zooms in, k > 1 zooms out
       const s0 = shots(W / H).a, c = new T.PerspectiveCamera(30, W / H, 0.05, 30);
@@ -568,7 +581,7 @@ class SogStage extends HTMLElement {
       const dy = -fitS * s * (h / H) + (extraY || 0);
       if (dy) cam.setViewOffset(w, h, 0, dy, w, h); else cam.clearViewOffset();
     };
-    const size = () => { W = pin.clientWidth; H = pin.clientHeight; renderer.setSize(W, H, false); fitSky(W / H); shapeBoard(W / H < 0.8 ? 1.9 : 1); host.classList.toggle('stage-tall', W / H < 0.8); host.classList.toggle('stage-bare', BARE); fit(); ask(); };
+    const size = () => { W = pin.clientWidth; H = pin.clientHeight; TALL = isTall(host, pin); renderer.setSize(W, H, false); fitSky(W / H); shapeBoard(TALL ? 1.9 : 1); host.classList.toggle('stage-tall', TALL); host.classList.toggle('stage-bare', BARE); fit(); ask(); };
     const progress = () => {
       if (this.still || !track) return 0;
       const r = track.getBoundingClientRect(), range = track.offsetHeight - pin.clientHeight;
@@ -629,18 +642,21 @@ class SogStage extends HTMLElement {
         // section arrives: then the phone drops toward its live spot below and the page carries on to it
         // phones (Tristan 2026-11-21, "the gap shouldn't be this large"): the phone drops into its spot where the spot is NOW,
         // in the rising section, and rides up with the words, rather than waiting up top over an empty band
-        const lands = !(BARE && W / H < 0.8) && r.top - cr.top - rise + r.height * 0.5 < H;
+        const lands = !(BARE && TALL) && r.top - cr.top - rise + r.height * 0.5 < H;
         const ex = r.left - cr.left, ey = r.top - cr.top - (lands ? rise : 0), ew = Math.max(1, r.width), eh = Math.max(1, r.height);
         const d = dockCam(el, ew, eh);
         { const k = 1 + (1 / HERO - 1) * dock; phRig.scale.multiplyScalar(k); phRig.updateMatrixWorld(true); }
         const vx = ex * dock, vy = ey * dock, vw = W + (ew - W) * dock, vh = H + (eh - H) * dock;
-        renderer.setViewport(vx, H - vy - vh, vw, vh); this._dbg.vp = [vx, vy, vw, vh];
+        this._dbg.vp = [vx, vy, vw, vh]; box.on = true; box.at = [vx, H - vy - vh, vw, vh];
         cam.position.copy(sp).lerp(d.pos, dock); cam.quaternion.copy(sq).slerp(d.q, dock);
         cam.fov = 30 + (PHONE.fov - 30) * dock; cam.aspect = vw / vh;
         applyFit(vw, vh, 1 - dock, -vh * d.drop * dock);
+        // slide the view so that box sits over the spot, and keep drawing on the whole canvas: a viewport shrunk to the box
+        // cut the handset off flat at its edges while the phone was still flying in
+        cam.setViewOffset(vw, vh, -vx, (cam.view && cam.view.enabled ? cam.view.offsetY : 0) - vy, W, H);
         cam.updateProjectionMatrix();
         blobMat.opacity = span(t, 0.55, 0.62);
-      } else blobMat.opacity = 0;
+      } else { blobMat.opacity = 0; box.on = false; }
       renderer.render(actor, cam);
     };
     const ask = () => { if (!this._raf) this._raf = requestAnimationFrame(draw); };

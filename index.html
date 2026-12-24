@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="glass">
 <head>
 <!-- Google tag (gtag.js) -->
 <script>/* analytics waits until the page has loaded and gone idle, so it never competes with the first view */addEventListener('load',function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-61Q2DRMD3H';document.head.appendChild(s);};'requestIdleCallback' in window?requestIdleCallback(go,{timeout:4000}):setTimeout(go,2000);});</script>
@@ -884,6 +884,9 @@ html[data-theme="brutal"]:not([data-scheme]) body main.cb .cb-ch .cb-chp.cb-flat
 html[data-theme="brutal"]:not([data-scheme]) body main.cb .cb-ch .cb-chp.cb-snap h3{font-size:clamp(26px,2.6vw,42px);line-height:1.15}
 html[data-theme="brutal"]:not([data-scheme]) body main.cb .cb-ch .cb-chp.cb-snap .cb-amt b{font-size:clamp(34px,3.6vw,58px);line-height:1.1;letter-spacing:-.02em}
 @media (max-width:999px){main.cb .cb-ch .cb-chp.cb-snap{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:12px 0}main.cb .cb-ch .cb-chp.cb-snap>*{align-self:stretch!important;justify-self:auto!important;text-align:left!important;margin:0!important}html body main.cb .cb-ch .cb-chp.cb-snap .cb-price{width:100%;margin:10px 0!important}html body main.cb .cb-ch .cb-chp.cb-snap .cb-more{display:flex;gap:20px}html body main.cb .cb-ch .cb-chp.cb-snap>p:not(.cb-price):not(.cb-more):not(.cb-note){text-align:left;justify-self:start}html body main.cb .cb-ch .cb-chp.cb-snap .cb-price{grid-template-columns:1fr 1fr;column-gap:16px}html body main.cb .cb-ch .cb-chp.cb-snap .cb-amt{flex-direction:column;align-items:flex-start;gap:4px}html body main.cb .cb-ch .cb-chp.cb-snap .cb-amt b{font-size:clamp(36px,11vw,52px)}html body main.cb .cb-ch .cb-chp.cb-snap .cb-tier>span:last-child{display:none}}
+/* short screens: a chapter's heading stays clear of the top bar; on phones its links keep their distance from the next heading */
+main.cb .cb-ch .cb-chp{top:max(calc(50svh - 260px),min(calc(var(--cb-nav,64px) + 4px),calc(100svh - 480px)))}
+@media (max-width:760px){main.cb .cb-ch{box-sizing:border-box;padding-bottom:48px}}
 main.cb #brand.cb-ch .cb-chp{margin-left:auto;margin-right:max(0px,calc((100vw - 1240px)/2))}   /* the meadow is the ground: pinned while the titles change over it */
 main.cb .lf-title{position:absolute;inset:0 0 38% 0;display:grid;place-items:center;padding:calc(var(--cb-nav,64px) + 8px) var(--cb-side,24px) 0;pointer-events:none;z-index:2;opacity:0}
 html body main.cb .lf-title .cb-h{text-align:center;color:var(--lf-ink,#fff)}
@@ -1238,7 +1241,7 @@ main.cb .vzd-p[hidden]{display:none}
 main.cb .vzd-b{width:38px;height:38px;flex:0 0 auto;font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
 main.cb .vzd-name{flex:1;display:grid;justify-items:center;gap:5px;padding:9px 0;border:2px solid var(--o);border-radius:99px;box-shadow:0 3px 0 var(--o)}
 main.cb .vzd-name b{font-size:15px}main.cb .vzd-name small{font:500 10px/1 var(--cb-body);opacity:.65}
-main.cb .vzd-k{display:grid;justify-items:center;gap:4px;flex:1;margin:0;padding:0;background:none;border:0;box-shadow:none;font:600 10px/1 var(--cb-body)}
+main.cb .vzd-k{display:grid;justify-items:center;gap:4px;flex:1;margin:0;padding:0;background:none;border:0;box-shadow:none;font:600 10px/1 var(--cb-body);color:inherit}
 main.cb .vzd-k i{font-style:normal;font-size:12px;opacity:.7}
 main.cb .vzd-k output{opacity:.65}
 main.cb .vzd input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;padding:0;border:2px solid var(--o);border-radius:99px;box-shadow:inset 0 3px 8px rgba(0,0,0,.25);-webkit-backdrop-filter:none;backdrop-filter:none;cursor:pointer;color:inherit;
@@ -1295,7 +1298,7 @@ html[data-theme="neu"]:not([data-scheme]) main.cb .lf-range{transform:translateY
 html[data-theme="neu"]:not([data-scheme]) main.cb :is(.lf-range,.lf-clouds){display:none}
 </style>
 <script>
-(function(){var K='sog-theme',OK={dusk:1,glass:1,neu:1,brutal:1,simple:1,editorial:1},BG={dusk:'#120607',glass:'#EEF1F8',neu:'#EFE6D8',brutal:'#FFFDF5',simple:'#F4F1EA',editorial:'#f3f1ea'};
+(function(){var K='sog-theme',OK={dusk:1,glass:1,neu:1,brutal:1,simple:1,editorial:1},BG={dusk:'#120607',glass:'#090B0E',neu:'#EFE6D8',brutal:'#FFFDF5',simple:'#F4F1EA',editorial:'#f3f1ea'};
 function get(){var v=document.documentElement.getAttribute('data-theme');return OK[v]?v:'glass';}
 var FONT={"dusk": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Inter+Tight:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap", "glass": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Inter+Tight:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap", "neu": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700&family=Fraunces:opsz,wght@9..144,900&family=Inter:wght@500&family=IBM+Plex+Mono:wght@400;500&display=swap", "brutal": "https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap", "simple": "https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap", "editorial": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap", "letters": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Cormorant+Garamond:wght@300&family=Anybody:wdth,wght@125,800&family=Syne:wght@800&family=Inter+Tight:wght@300;700&family=IBM+Plex+Mono:wght@400;500&display=swap"};function font(k){if(!FONT[k]||document.getElementById('sog-f-'+k))return;var l=document.createElement('link');l.rel='stylesheet';l.id='sog-f-'+k;l.href=FONT[k];document.head.appendChild(l);}
 window.sogFonts={letters:function(){font('letters');}};
@@ -1309,6 +1312,11 @@ function apply(s){if(!OK[s])s='own';var r=document.documentElement;if((r.getAttr
 window.sogScheme={get:get,apply:apply};
 apply(get());})();
 </script>
+<noscript><style>/* scripts blocked: the canvas draws the headline, so the hidden one takes its place */
+.lf h1.lf-sr{z-index:2;left:max(20px,8.1vw);top:28%;width:auto;height:auto;max-width:9.6em;overflow:visible;clip:auto;clip-path:none;white-space:normal;font:500 clamp(38px,5.3vw,76px)/1.07 Manrope,Inter,sans-serif;letter-spacing:-.03em}
+@media (max-width:700px){.lf h1.lf-sr{top:104px}}
+main.cb .cb-ch .cb-chp{box-sizing:border-box}
+main.cb .cb-ch .cb-tier{display:grid;gap:8px;margin-bottom:16px}main.cb .cb-ch .cb-tier i{font-style:normal}main.cb .cb-ch .cb-amt{display:flex;align-items:baseline;gap:10px}</style></noscript>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&family=Libre+Caslon+Display&family=Libre+Franklin:wght@400;600&family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap">
@@ -1365,7 +1373,7 @@ apply(get());})();
         <h3><a href="/preview/services/brand/">Brand</a></h3>
         <p>One look for your sign, menu, site and cards.</p>
         <p class="cb-price cb-tiers"><span class="cb-tier"><i>Refresh</i><span class="cb-amt"><b>$1,000</b><em>once</em></span><span>We tidy the logo you have and set your colours and type.</span></span><span class="cb-tier"><i>New brand</i><span class="cb-amt"><b>$2,500</b><em>once</em></span><span>A new logo, colours, type and templates for your menu and sign.</span></span></p>
-        <p class="cb-more"><a href="/preview/services/brand/#buy">Start with a Kickoff</a><a href="/preview/services/brand/">Branding</a></p>
+        <p class="cb-more"><a href="/preview/services/brand/#price">Start with a Kickoff</a><a href="/preview/services/brand/">Branding</a></p>
       </article>
   </div>
   <div class="cb-ch" id="creative-tech" data-field="viz">
@@ -1686,7 +1694,7 @@ if(!still){SEC.addEventListener('pointermove',move);SEC.addEventListener('pointe
 // ---- the ground color (remembered)
 const looks=[...SEC.querySelectorAll('.lf-looks button')];function look(k,keep){SEC.dataset.look=k;looks.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===k)));if(keep!==false)try{localStorage.setItem('sog-opening-look',k);}catch(e){}}
 looks.forEach(b=>b.addEventListener('click',()=>look(b.dataset.look)));
-let rw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-rw)<2&&W>0&&Math.abs(SEC.getBoundingClientRect().height-H)<120)return;rw=innerWidth;size();if(still){for(let k=0;k<90;k++)fluid(grass,1/120,0);ready=15;draw();}});document.fonts&&Promise.all([(getComputedStyle(SEC).getPropertyValue('--lf-t').trim()||'300')+' 40px '+(getComputedStyle(SEC).getPropertyValue('--lf-face').trim()||'Archivo'),(getComputedStyle(SEC).getPropertyValue('--lf-b').trim()||'600')+' 40px '+(getComputedStyle(SEC).getPropertyValue('--lf-face').trim()||'Archivo'),'300 40px "Cormorant Garamond"','600 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','800 40px Archivo'].map(f=>document.fonts.load(f))).then(()=>{size();if(still)draw();});
+let rw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-rw)<2&&W>0&&Math.abs(SEC.getBoundingClientRect().height-H)<120)return;rw=innerWidth;size();if(still){for(let k=0;k<90;k++)fluid(grass,1/120,0);ready=15;draw();}});document.fonts&&Promise.all([(getComputedStyle(SEC).getPropertyValue('--lf-t').trim()||'300')+' 40px '+(getComputedStyle(SEC).getPropertyValue('--lf-face').trim()||'Archivo'),(getComputedStyle(SEC).getPropertyValue('--lf-b').trim()||'600')+' 40px '+(getComputedStyle(SEC).getPropertyValue('--lf-face').trim()||'Archivo'),'300 40px "Cormorant Garamond"','600 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','800 40px Archivo'].map(f=>document.fonts.load(f))).then(()=>{size();if(still){for(let k=0;k<90;k++)fluid(grass,1/120,0);ready=15;draw();}});   // the fonts re-lay the opening, so under reduced motion the meadow has to be settled again too
 // the Mark / Lockup toggle: remembered, and #lockup or #mark opens straight onto one
 const modes=[...SEC.querySelectorAll('.lf-modes button')];function mode(k,keep){MODE=k;modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===k)));if(keep!==false)try{localStorage.setItem('sog-opening-mode',k);}catch(e){}}
 modes.forEach(b=>b.addEventListener('click',()=>{mode(b.dataset.mode);build();if(still)draw();}));
@@ -1694,7 +1702,9 @@ mode('lockup',false);
 inks();['sog-theme','sog-scheme','sog-colour'].forEach(e=>document.addEventListener(e,()=>requestAnimationFrame(()=>{inks();const f=getComputedStyle(SEC).getPropertyValue('--lf-face').trim();(document.fonts&&f?document.fonts.load('400 40px '+f):Promise.resolve()).then(()=>{size();if(still){for(let k=0;k<90;k++)fluid(grass,1/120,0);ready=15;}draw();});})));
 size();if(still){for(let k=0;k<90;k++)fluid(grass,1/120,0);ready=15;draw();}else requestAnimationFrame(frame);
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!visible&&!still&&!running){visible=true;running=true;requestAnimationFrame(frame);}visible=v;}).observe(SEC);
-window.sogOpening={viz:VZ,vizFree:(r)=>{VZ.free=r;},markFree:(r)=>{if(MF&&r&&Math.abs(MF.x-r.x)<2&&Math.abs(MF.w-r.w)<2)return;MF=r;delete FTS.mark;if(FIELD==='mark')fT=null;},gridRect:()=>{if(W)plotRect();return GRECT;},field:(name,m)=>{if(name&&name!==FIELD){FIELD=name;fT=null;}m=Math.max(0,Math.min(1,m));if(Math.abs(m-FM)<.002)return;FM=m;if(m>0&&!fT&&grass)fieldTargets();if(still)draw();},title:(a)=>{if(Math.abs(a-TITLE)<.002)return;TITLE=a;if(still)draw();},grassLine:(n)=>{const g=grass,out=new Array(n).fill(1e9);if(!g||ready<15)return out;const cols=Array.from({length:n},()=>[]);for(let i=0;i<g.n;i++){if(Math.abs(g.y[i]-g.py[i])>.6||Math.abs(g.x[i]-g.px[i])>.6)continue;const k=Math.min(n-1,Math.max(0,Math.floor(g.x[i]/W*n)));cols[k].push(g.y[i]-g.len[i]*.6);}return cols.map(a=>{if(a.length<12)return 1e9;a.sort((x,y)=>x-y);return a[Math.min(a.length-1,10)];});},fit:()=>{if(!W)return;KEEPG=H;size();KEEPG=0;if(still)draw();},wake:()=>{if(!still&&!running){running=true;requestAnimationFrame(frame);}},poke:(x,y,vx,vy)=>{ptr.x=x;ptr.y=y;ptr.vx=vx;ptr.vy=vy;ptr.on=true;},
+window.sogOpening={viz:VZ,vizFree:(r)=>{const q=VZ.free;VZ.free=r;if(!q||q.x!==r.x||q.w!==r.w)sogOpening.vizStill();},
+  // under reduced motion nothing animates, so each change on the controller draws the new picture once
+  vizStill:()=>{if(!still||!grass)return;VZ.k=VZ.kT;VZ.prev=VZ.scene;VZ.mx=1;VZ.trig=0;delete FTS.viz;if(FIELD==='viz'){fT=null;fieldTargets();draw();}},markFree:(r)=>{if(MF&&r&&Math.abs(MF.x-r.x)<2&&Math.abs(MF.w-r.w)<2)return;MF=r;delete FTS.mark;if(FIELD==='mark')fT=null;},gridRect:()=>{if(W)plotRect();return GRECT;},field:(name,m)=>{if(name&&name!==FIELD){FIELD=name;fT=null;}m=Math.max(0,Math.min(1,m));if(Math.abs(m-FM)<.002)return;FM=m;if(m>0&&!fT&&grass)fieldTargets();if(still)draw();},title:(a)=>{if(Math.abs(a-TITLE)<.002)return;TITLE=a;if(still)draw();},grassLine:(n)=>{const g=grass,out=new Array(n).fill(1e9);if(!g||ready<15)return out;const cols=Array.from({length:n},()=>[]);for(let i=0;i<g.n;i++){if(Math.abs(g.y[i]-g.py[i])>.6||Math.abs(g.x[i]-g.px[i])>.6)continue;const k=Math.min(n-1,Math.max(0,Math.floor(g.x[i]/W*n)));cols[k].push(g.y[i]-g.len[i]*.6);}return cols.map(a=>{if(a.length<12)return 1e9;a.sort((x,y)=>x-y);return a[Math.min(a.length-1,10)];});},fit:()=>{if(!W)return;KEEPG=H;size();KEEPG=0;if(still)draw();},wake:()=>{if(!still&&!running){running=true;requestAnimationFrame(frame);}},poke:(x,y,vx,vy)=>{ptr.x=x;ptr.y=y;ptr.vx=vx;ptr.vy=vy;ptr.on=true;},
   // for the settle check: how far the furthest piece is from home, in px and degrees
   drift:()=>pieces.reduce((m,p)=>({px:Math.max(m.px,Math.hypot(p.x-p.hx,p.y-p.hy)),deg:Math.max(m.deg,Math.abs(p.a-Math.round(p.a/6.2832)*6.2832)*180/Math.PI)}),{px:0,deg:0}),
   words:()=>{const q=SEC.getBoundingClientRect();return pieces.filter(p=>p.kind==='w'||p.kind==='ch'||p.kind==='p1').map(p=>[p.hx+q.left,p.hy+q.top]);},ready:()=>ready>=15};
@@ -1710,9 +1720,10 @@ function lay(){const o=window.sogOpening;{const bc=open.querySelector('#brand .c
   if(tc&&o&&o.vizFree){const r=tc.getBoundingClientRect(),x=r.right+24,w=innerWidth-x-24;o.vizFree(w>=260?{x,w}:{x:0,w:innerWidth});}   // the visualizer plays in the room beside the Creative tech card
   const g=o&&o.gridRect&&o.gridRect();if(!wc)return;   // the Websites card becomes one of the grid's √3 rectangles
   {const lf=document.querySelector('main.cb .lf'),ink=lf?getComputedStyle(lf).getPropertyValue('--lf-ink').trim():'';open.querySelectorAll('.cb-chp.cb-flat').forEach(e=>e.style.color=ink);}
-  if(g){wc.classList.add('cb-snap');const lf=document.querySelector('main.cb .lf');if(lf)wc.style.color=getComputedStyle(lf).getPropertyValue('--lf-ink').trim();const pad=parseFloat(getComputedStyle(wc.parentElement).paddingLeft)||0;Object.assign(wc.style,{top:g.y+'px',marginLeft:(g.x-pad)+'px',width:g.w+'px',height:g.h+'px'});}
+  if(g){wc.classList.add('cb-snap');const lf=document.querySelector('main.cb .lf');if(lf)wc.style.color=getComputedStyle(lf).getPropertyValue('--lf-ink').trim();const pad=parseFloat(getComputedStyle(wc.parentElement).paddingLeft)||0;Object.assign(wc.style,{marginLeft:(g.x-pad)+'px',width:g.w+'px',height:'auto'});
+    const over=Math.max(0,wc.offsetHeight-g.h),up=Math.min(over/2,16+(parseFloat(getComputedStyle(wc).paddingTop)||0));Object.assign(wc.style,{top:(g.y-up)+'px',height:(g.h+over)+'px'});}   // words taller than the room above the lawn: the card grows, and its heading stays clear of the top bar
   else{wc.classList.remove('cb-snap');wc.style.top=wc.style.marginLeft=wc.style.width=wc.style.height='';}}
-addEventListener('resize',()=>requestAnimationFrame(lay));addEventListener('load',lay);setTimeout(lay,300);['sog-theme','sog-scheme'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(lay,60)));   // a new style brings a new ink for the open cards
+addEventListener('resize',()=>requestAnimationFrame(lay));addEventListener('load',lay);setTimeout(lay,300);if(document.fonts)document.fonts.ready.then(lay);['sog-theme','sog-scheme'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(lay,60)));   // a new style brings a new ink for the open cards
 // the pinned meadow trails a whole screen past its section once it lets go (100vh tall, margin-bottom:-100vh), grass heaped on its
 // bottom edge; on tall screens that edge showed through the see-through bands after the work list. Clip it at the foot of the stage,
 // the last band meant to sit on the meadow (the bands after it cover it anyway), so it can never paint below there.
@@ -1733,21 +1744,21 @@ addEventListener('resize',upd);addEventListener('load',upd);upd();if(document.fo
 })();
 </script>
 <script>/* the Creative tech controller (after tristan.design's): Mode, Shape, Color and Effect tabs that play the visualizer in the grass */
-(function(){const d=document.querySelector('main.cb .vzd');if(!d)return;const V=()=>window.sogOpening&&sogOpening.viz,NAMES=['Rose','Squares','Bars'];
+(function(){const d=document.querySelector('main.cb .vzd');if(!d)return;const V=()=>window.sogOpening&&sogOpening.viz,NAMES=['Rose','Squares','Bars'],redraw=()=>window.sogOpening&&sogOpening.vizStill&&sogOpening.vizStill();
 const tabs=[...d.querySelectorAll('.vzd-tabs button')],ps=[...d.querySelectorAll('.vzd-p')];
 tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',String(x===t)));ps.forEach(p=>p.hidden=p.dataset.p!==t.dataset.tab);}));
 const nm=d.querySelector('.vzd-name b'),of=d.querySelector('.vzd-name small');
-function scene(x){const v=V();if(!v)return;x=(x+3)%3;if(x!==v.scene){v.prev=v.scene;v.scene=x;v.mx=0;}nm.textContent=NAMES[x];of.textContent=(x+1)+' of 3';}
+function scene(x){const v=V();if(!v)return;x=(x+3)%3;if(x!==v.scene){v.prev=v.scene;v.scene=x;v.mx=0;}nm.textContent=NAMES[x];of.textContent=(x+1)+' of 3';redraw();}
 d.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{const v=V();if(v)scene(v.scene+(+b.dataset.step));}));
 const knobs=[...d.querySelectorAll('input[data-vz]')];
 function knob(r){const v=V(),x=+r.value,k=r.dataset.vz,lo=+r.min,hi=+r.max;r.style.setProperty('--f',((x-lo)/(hi-lo)*100)+'%');r.nextElementSibling.textContent=x;if(!v)return;
-  if(k==='bpm')v.bpm=x;else if(k==='k')v.kT=x/100;else v[k]=x/100;}
+  if(k==='bpm')v.bpm=x;else if(k==='k')v.kT=x/100;else v[k]=x/100;redraw();}
 knobs.forEach(r=>{r.addEventListener('input',()=>knob(r));knob(r);});
 const sw=[...d.querySelectorAll('.vzd-sw')];function paint(){const v=V();if(!v)return;sw.forEach(e=>e.style.background=`hsl(${v[e.dataset.c]|0} ${e.dataset.c==='hue'?72:80}% ${e.dataset.c==='hue'?58:66}%)`);}
-d.querySelectorAll('[data-c][data-d]').forEach(b=>b.addEventListener('click',()=>{const v=V();if(!v)return;v[b.dataset.c]=((v[b.dataset.c]+(+b.dataset.d))%360+360)%360;paint();}));
+d.querySelectorAll('[data-c][data-d]').forEach(b=>b.addEventListener('click',()=>{const v=V();if(!v)return;v[b.dataset.c]=((v[b.dataset.c]+(+b.dataset.d))%360+360)%360;paint();redraw();}));
 d.querySelectorAll('.vzd-fx').forEach(b=>b.addEventListener('click',()=>{const v=V();if(!v)return;const f=b.dataset.fx;
   if(f==='flash')v.trig=1;
-  else if(f==='shuffle'){scene(Math.floor(Math.random()*3));knobs.forEach(r=>{if(r.dataset.vz!=='bpm'){r.value=Math.round(Math.random()*100);knob(r);}});v.hue=Math.random()*360;v.hue2=Math.random()*360;paint();v.trig=1;}
+  else if(f==='shuffle'){scene(Math.floor(Math.random()*3));knobs.forEach(r=>{if(r.dataset.vz!=='bpm'){r.value=Math.round(Math.random()*100);knob(r);}});v.hue=Math.random()*360;v.hue2=Math.random()*360;paint();v.trig=1;redraw();}
   else{v[f]=!v[f];b.setAttribute('aria-pressed',String(v[f]));}}));
 (function tick(){if(V()&&V().cycle)paint();requestAnimationFrame(tick);})();paint();
 })();

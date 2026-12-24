@@ -272,6 +272,7 @@ details.more b{color:var(--fg)}
 .close-in{display:grid;gap:22px;justify-items:center}
 #start h2{font:400 clamp(38px,5.4vw,80px)/1 var(--display);letter-spacing:-.035em}
 .call-us{color:var(--soft);font-size:16px}
+a.call-us{padding:12px 8px;margin:-12px -8px}   /* a full thumb-sized tap, nothing moves */
 
 /* footer */
 .more{padding:40px 0 0;border-top:1px solid var(--rule)}
@@ -407,7 +408,7 @@ html:root{--shop-bg:var(--ground);--shop-panel:var(--navy);--shop-fg:var(--text)
 .open-stage>.stack,.open-stage>.open-words{position:relative;z-index:1}
 @media (prefers-reduced-motion:no-preference){
   .pin{height:240vh;overflow-x:clip}
-  .pin .open-stage{position:sticky;top:96px}
+  .pin .open-stage{position:sticky;top:96px;scroll-margin-top:calc(240px - 80vh)}   /* "Tap Sold out below" lands where the receipt has fully faded in, not on a ghost of it */
   .pin .register{transform:translateY(calc((1 - min(1, var(--p,0) * 3.4)) * 46px));opacity:calc(.35 + min(1, var(--p,0) * 3.4) * .65)}
 }
 /* phones too (Tristan 2026-11-22: "on mobile the words 'Sold Out' don't appear behind the phone"): lower, behind the phone under the words */
@@ -604,7 +605,7 @@ html:root{--shop-bg:var(--ground);--shop-panel:var(--navy);--shop-fg:var(--text)
 .info-see{grid-column:1;grid-row:2;display:grid;align-content:start;gap:8px}
 .info-see p:not(.kick){margin:0;font-size:15px}
 .info-faq{grid-column:2;grid-row:2;display:grid;align-content:start}
-.info-faq h2{margin-bottom:12px}
+#faq.info-faq h2{margin-bottom:12px}
 .info-faq .qs summary{padding:13px 0;font-size:16.5px}
 .info-faq .qs details p{padding-bottom:13px;font-size:15px}
 @media (max-width:980px){
@@ -685,6 +686,18 @@ html:root{--shop-bg:var(--ground);--shop-panel:var(--navy);--shop-fg:var(--text)
 .scroll-stage.stage-bare:not(.stage-tall) .stage-board .board-side{grid-column:1;margin-top:.03em;border-left:0;padding:0;display:flex;align-items:baseline;gap:.04em;flex-wrap:wrap}
 .scroll-stage.stage-bare:not(.stage-tall) .stage-board .sub{max-width:26ch;font-size:.022em}
 .scroll-stage.stage-bare:not(.stage-tall) .stage-board .hero-price{margin:0;padding-left:.9em;border-left:.12em solid rgba(232,185,74,.6)}
+/* short, wide screens: the words were taller than the room between the header bar and the bottom edge, so the headline sat
+   under the bar and the button was cut off. They are sized by the height there, and centred in the room that is left */
+@media (max-height:600px){
+  .scroll-stage.stage-bare:not(.stage-tall) .stage-board{--bw:min(86vw,1000px,165svh);top:calc(50% - 26px)}
+  .scroll-stage.stage-bare:not(.stage-tall) .stage-board .board-side{flex-direction:column;align-items:flex-start}   /* the price stays under the promise */
+}
+@media (max-height:450px){   /* a phone on its side: the price on one line too, as on an upright phone */
+  .scroll-stage.stage-bare:not(.stage-tall) .stage-board{width:50vw}
+  .scroll-stage.stage-bare:not(.stage-tall) .stage-board .hero-price{display:flex;align-items:baseline;gap:.4em}
+  .scroll-stage.stage-bare:not(.stage-tall) .stage-board .hero-price b{display:inline;font-size:1.55em;margin:0}
+  .scroll-stage.stage-bare:not(.stage-tall) .stage-board .hero-links{gap:.6em .9em}
+}
 /* phones: the header bar stays on screen, so the stage and the words' frame both start under it and fill what is left;
    nothing shifts as the page starts to scroll, and there's no empty band above the words */
 .scroll-stage.stage-tall .stage-pin,.scroll-stage.stage-tall .stage-frame{top:56px;height:calc(100svh - 56px)}
@@ -711,6 +724,9 @@ html:not(.stage-still) .scroll-stage+main>#calls,html:not(.stage-still) .scroll-
 }
 /* reduced motion, no WebGL or a failed load: the stage is a still, one screen tall */
 html.stage-still .scroll-stage{height:100svh;background:var(--navy)}
+html.stage-still .scroll-stage .stage-words{height:100%}         /* no extra hold: the words rode on over "Tired of annoying calls?" */
+@media (max-width:980px){html.stage-still #calls .phone-stage{margin-bottom:22px}}   /* the still phone fills its box, so "The old way" can't tuck up under it */
+@media (max-width:980px) and (scripting:none){#calls .phone-stage{margin-bottom:22px}}   /* the same with scripts blocked */
 @media (prefers-reduced-motion:reduce){.scroll-stage{height:100svh}html .scroll-stage~main #calls:first-child{margin-top:0}}
 
 /* nothing may widen the page on a phone (Tristan 2026-11-21: the glows behind the price card and the closing buttons spilled

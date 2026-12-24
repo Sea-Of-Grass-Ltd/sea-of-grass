@@ -17,7 +17,8 @@ h1,h2,h3{font-family:var(--hf);font-weight:900;letter-spacing:-.02em;line-height
 h2{font-size:clamp(38px,5vw,68px)}
 .kick{margin:0 0 12px;font:500 12px/1.3 var(--mf);letter-spacing:.12em;text-transform:uppercase;color:var(--s1)}.kick.dark{color:#8a5a12}
 body[data-season="fall"] .kick.dark{color:#161719}
-.sub{max-width:52ch;color:var(--muted);font-size:17px;line-height:1.5}.sub.light{color:rgba(255,255,255,.75)}
+.sub{max-width:52ch;color:var(--muted);font-size:17px;line-height:1.5}.h h2+.sub{margin-top:12px}   /* clear of the tails of g and y */
+.sub.light{color:rgba(255,255,255,.75)}
 .btn{background:var(--s1);color:var(--sbg);font:700 16px/1 var(--bf);min-height:50px;padding:14px 24px;border-radius:999px;transition:background .3s,color .3s}
 .btn:hover{filter:brightness(1.06)}
 .btn:disabled{background:#d7d4c6;color:#77735f;filter:none;cursor:not-allowed}
@@ -121,7 +122,7 @@ body[data-season="summer"] .sp.summer,body[data-season="fall"] .sp.fall,body[dat
 /* form skin (2026-11-15): numbers and picks wear the season colour (Volkshotel agenda). Shared step engine lives in shop.css; this only changes the look. */
 .q-ready{counter-reset:q}
 .q-step{counter-increment:q}
-.q-n{font-size:0!important}
+.q-n{font-size:0!important;align-content:center}   /* the hidden digit made a second row and pushed the number up */
 .q-n::before{content:counter(q,decimal-leading-zero);font-size:12px}
 .q-n{background:var(--s1);color:var(--sbg);font-weight:600}
 .q-sum{border-left:4px solid var(--s1)}
